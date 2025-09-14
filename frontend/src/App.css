@@ -1,0 +1,55 @@
+.nav-details {
+  background: rgb(247, 246, 246);
+  display: flex;
+}
+
+.nav-bar, .nav-contents {
+  display: flex;
+  align-items: center;
+  background: rgb(247, 246, 246);
+  justify-content: space-between;
+}
+
+.nav-bar img {
+  height: 80px;
+  width: 100px;
+}
+
+.nav-bar p {
+  color: rgb(63, 163, 225);
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-top: 15px;
+}
+
+.nav-btn {
+  border: none;
+  background-color: rgb(247, 246, 246);
+  color: rgb(63, 163, 225);
+  font-size: large;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.nav-btn:hover {
+  color: rgb(170, 11, 214);
+}
+
+.body-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: xx-large;
+  margin-top: 20px;
+}
+
+.body-card {
+  padding: 30px;
+  margin-top: 20px;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 20px;
+}
