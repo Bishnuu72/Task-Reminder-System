@@ -15,7 +15,7 @@ app.use(express.json());
 
 //Routes
 app.use("/api/auth", authRoutes);
-// app.use("/api/task", taskRoutes);
+app.use("/api/task", authRoutes);
 
 
 // Start the server and listen on the specified port
