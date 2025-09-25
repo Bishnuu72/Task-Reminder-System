@@ -5,12 +5,53 @@ const jwt = require("jsonwebtoken");
 const JWTSECRET = process.env.JWT_TOKEN || "kaushalandbishnu";
 
 //Controller Function
+/**
+ * @swagger
+ * /:
+ *   get:
+ *     summary: Say Hello (Test Endpoint)
+ *     tags: [Misc]
+ *     responses:
+ *       200:
+ *         description: Hello message
+ */
 exports.sayHello = (req, res) => {
     res.send("Hello World!, This is Bishnu Kumar Yadav");
 }
 
 
 //Register User
+/**
+ * @swagger
+ * /api/auth/register:
+ *   post:
+ *     summary: Register a new user
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *               - email
+ *               - password
+ *             properties:
+ *               name:
+ *                 type: string
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       201:
+ *         description: User created successfully
+ *       400:
+ *         description: User already exists
+ *       500:
+ *         description: Internal server error
+ */
 exports.registerUser = async(req, res) => {
     try{
         const {name, email, password} = req.body;
@@ -41,6 +82,34 @@ exports.registerUser = async(req, res) => {
 };
 
 //Login User
+/**
+ * @swagger
+ * /api/auth/login:
+ *   post:
+ *     summary: Login a user
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *       400:
+ *         description: Invalid credentials
+ *       500:
+ *         description: Internal server error
+ */
 exports.loginUser = async(req, res) => {
     try{
         const {email, password} = req.body;

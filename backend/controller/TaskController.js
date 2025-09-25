@@ -1,6 +1,50 @@
 const Task = require("../model/TaskModel");
 
 
+/**
+ * @swagger
+ * /api/task/add:
+ *   post:
+ *     summary: Add a new task
+ *     tags: [Tasks]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - taskUser
+ *               - taskTitle
+ *               - taskDesc
+ *               - taskRemindFrom
+ *               - taskRemindTo
+ *               - taskStatus
+ *             properties:
+ *               taskUser:
+ *                 type: string
+ *               taskTitle:
+ *                 type: string
+ *               taskDesc:
+ *                 type: string
+ *               taskRemindFrom:
+ *                 type: string
+ *               taskRemindTo:
+ *                 type: string
+ *               taskStatus:
+ *                 type: string
+ *     responses:
+ *       201:
+ *         description: Task added successfully
+ *       400:
+ *         description: All fields are required
+ *       401:
+ *         description: Unauthorized
+ *       500:
+ *         description: Internal server error
+ */
 exports.addTask = async(req, res) => {
     try{
         const {taskUser, taskTitle, taskDesc, taskRemindFrom, taskRemindTo, taskStatus} = req.body;
@@ -31,6 +75,52 @@ exports.addTask = async(req, res) => {
 };
 
 
+/**
+ * @swagger
+ * /api/task/update/{id}:
+ *   put:
+ *     summary: Update an existing task
+ *     tags: [Tasks]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Task ID
+ *     requestBody:
+ *       required: false
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               taskUser:
+ *                 type: string
+ *               taskTitle:
+ *                 type: string
+ *               taskDesc:
+ *                 type: string
+ *               taskRemindFrom:
+ *                 type: string
+ *               taskRemindTo:
+ *                 type: string
+ *               taskStatus:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Task updated successfully
+ *       400:
+ *         description: No fields provided for update
+ *       401:
+ *         description: Unauthorized
+ *       404:
+ *         description: Task not found
+ *       500:
+ *         description: Internal server error
+ */
 exports.updateTask = async(req, res) => {
     try {
         const {taskUser, taskTitle, taskDesc, taskRemindFrom, taskRemindTo, taskStatus} = req.body;
@@ -65,6 +155,32 @@ exports.updateTask = async(req, res) => {
     }
 }
 
+
+/**
+ * @swagger
+ * /api/task/delete/{id}:
+ *   delete:
+ *     summary: Delete a task
+ *     tags: [Tasks]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Task ID
+ *     responses:
+ *       200:
+ *         description: Task deleted successfully
+ *       401:
+ *         description: Unauthorized
+ *       404:
+ *         description: Task not found
+ *       500:
+ *         description: Internal server error
+ */
 exports.deleteTask = async(req, res) => {
     try {
         let task = await Task.findById(req.params.id);
@@ -80,6 +196,23 @@ exports.deleteTask = async(req, res) => {
     }
 };
 
+
+/**
+ * @swagger
+ * /api/task/fetchall:
+ *   get:
+ *     summary: Fetch all tasks for the authenticated user
+ *     tags: [Tasks]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Tasks fetched successfully (or no tasks found)
+ *       401:
+ *         description: Unauthorized
+ *       500:
+ *         description: Internal server error
+ */
 exports.fetchAllTasks = async(req, res) => {
     try {
         const tasks = await Task.find({UserId: req.user.id}).sort({date: -1});
